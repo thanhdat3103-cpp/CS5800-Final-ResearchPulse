@@ -1,7 +1,6 @@
 package edu.cs5800.researchpulse;
 
 import java.util.*;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
 record Publication(String id, String title, Integer year, int citations) {}

@@ -1,6 +1,5 @@
 package edu.cs5800.researchpulse;
 
-import java.util.Locale;
 
 public record WorkSearch(String topic, Integer fromYear, Integer toYear, int limit, Rank rank, Report report) {
     public enum Rank { CITATIONS, RECENT }

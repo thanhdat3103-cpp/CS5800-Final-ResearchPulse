@@ -37,12 +37,10 @@ public class AnalyticsWorker {
     private final JdbcTemplate db;
     private final EventCodec codec;
     private final Outbox outbox;
-    private final PublicationSource source;
-    private final String mode;
+    private final ReportGenerator reports;
 
-    AnalyticsWorker(JdbcTemplate db, EventCodec codec, Outbox outbox, PublicationSource source,
-                    @Value("${research.source}") String mode) {
-        this.db = db; this.codec = codec; this.outbox = outbox; this.source = source; this.mode = mode;
+    AnalyticsWorker(JdbcTemplate db, EventCodec codec, Outbox outbox, ReportGenerator reports) {
+        this.db = db; this.codec = codec; this.outbox = outbox; this.reports = reports;
     }
 
     @RabbitListener(queues = Messaging.REQUESTS)
@@ -51,16 +49,10 @@ public class AnalyticsWorker {
         var request = codec.read(body, Messaging.Request.class);
         var exists = db.queryForObject("select count(*) from processed_jobs where id=?", Integer.class, request.id());
         if (Objects.requireNonNull(exists) != 0) return;
-        Messaging.Result result;
-        try {
-            var analysis = AnalysisWorkflow.forReport(request.search().report()).run(request.search(), source);
-            result = new Messaging.Result(request.id(), "COMPLETED", mode, analysis, null);
-        } catch (SourceFailure e) {
-            result = new Messaging.Result(request.id(), "FAILED", mode, null, e.getMessage());
-        }
+        var result = reports.generate(request);
         var payload = codec.write(result);
         db.update("insert into processed_jobs(id,body) values(?,?)", request.id(), payload);
         outbox.add(request.id(), Messaging.RESULTS, payload);
-        log.info("Job {} source={} status={}", request.id(), mode, result.status());
+        log.info("Job {} source={} status={}", request.id(), result.source(), result.status());
     }
 }
