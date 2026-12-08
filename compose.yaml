@@ -1,0 +1,49 @@
+name: researchpulse
+x-app: &app
+  image: researchpulse-local:0.1.0
+  build: .
+  depends_on:
+    broker:
+      condition: service_healthy
+x-broker-env: &broker-env
+  RABBIT_HOST: broker
+  RABBIT_USER: research
+  RABBIT_PASSWORD: research-local
+services:
+  broker:
+    image: rabbitmq:4.0.5-management
+    environment:
+      RABBITMQ_DEFAULT_USER: research
+      RABBITMQ_DEFAULT_PASS: research-local
+    ports:
+      - "127.0.0.1:15672:15672"
+    volumes:
+      - broker-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+  api:
+    <<: *app
+    environment:
+      <<: *broker-env
+      SPRING_PROFILES_ACTIVE: api
+      SERVER_ADDRESS: 0.0.0.0
+    ports:
+      - "127.0.0.1:8081:8081"
+    volumes:
+      - api-data:/app/data
+  worker:
+    <<: *app
+    environment:
+      <<: *broker-env
+      SPRING_PROFILES_ACTIVE: worker
+      PUBLICATION_MODE: ${PUBLICATION_MODE:-fixture}
+      OPENALEX_API_KEY: ${OPENALEX_API_KEY:-}
+    volumes:
+      - worker-data:/app/data
+volumes:
+  broker-data:
+  api-data:
+  worker-data:
