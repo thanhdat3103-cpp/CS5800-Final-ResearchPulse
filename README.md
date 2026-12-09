@@ -86,3 +86,7 @@ All Java paths below start at `src/main/java/edu/cs5800/researchpulse/`.
 ## Development
 
 The implementation and tests were generated with an LLM using the course assignment and project design brief.
+
+## Project materials
+
+[Requirements, use cases and UML](docs/DESIGN.md) and [AI-assisted development record](docs/DEVELOPMENT.md).
