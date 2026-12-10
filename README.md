@@ -83,10 +83,8 @@ All Java paths below start at `src/main/java/edu/cs5800/researchpulse/`.
 
 [OpenAlex API reference](https://help.openalex.org/api/) · [Authentication](https://help.openalex.org/api/authentication/)
 
-## Development
+## Project notes
 
-The implementation and tests were generated with an LLM using the course assignment and project design brief.
+[Requirements, use cases and UML](docs/DESIGN.md)
 
-## Project materials
-
-[Requirements, use cases and UML](docs/DESIGN.md) and [AI-assisted development record](docs/DEVELOPMENT.md).
+Codex generated the initial search API and worker and tests. The [development notes](docs/DEVELOPMENT.md) include the project prompts.
