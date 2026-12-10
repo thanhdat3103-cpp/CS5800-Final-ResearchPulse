@@ -86,4 +86,5 @@ All Java paths below start at `src/main/java/edu/cs5800/researchpulse/`.
 ## Project notes
 
 - [Requirements, use cases and UML](docs/DESIGN.md)
-- [Implementation brief and refactoring notes](docs/DEVELOPMENT.md)
+- [Generation and refactoring instructions](docs/PROMPTS.md)
+- [Development notes and test evidence](docs/DEVELOPMENT.md)

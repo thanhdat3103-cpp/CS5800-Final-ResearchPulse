@@ -2,7 +2,7 @@
 
 ## Search and delivery requirements
 
-Codex generated the initial API, worker and tests from the project brief. Two acceptance scenarios drove the design of the job queue and result storage.
+Codex generated the initial API, worker and tests from the [implementation brief](PROMPTS.md). Two acceptance scenarios drove the design of the job queue and result storage.
 
 > Submit a valid query with the worker paused.
 
