@@ -1,9 +1,15 @@
-# Development record
+# Development notes
 
-The project selection criteria covered feasibility, use cases, architecture and seven design patterns.
+## Search and delivery requirements
 
-The design brief specified two independent local applications, seven patterns in each, and acceptance tests for both.
+Codex generated the initial API, worker and tests from the project brief. Two acceptance scenarios drove the design of the job queue and result storage.
 
-An LLM generated the Java implementation and its tests. The initial source is preserved at the local-baseline tag. The local-refactor tag identifies the first change in responsibility. The repository README names the affected classes and explains the benefit. The implementation was exercised through HTTP and the browser as well as domain tests. The two applications have independent builds and data stores.
+> Submit a valid query with the worker paused.
 
-A single build supplies two profiles that run in separate JVMs. A deterministic sample covers duplicates, unknown years and ranking ties. The live integration uses RabbitMQ and an actual public OpenAlex query. The source mode appears in each terminal result.
+> Deliver the same job event twice and restart a consumer.
+
+The API returns HTTP 202 and a job ID before the worker processes the search. The worker records the processed job ID so a repeated message does not add a second result. In the fixture run, four input records yielded three publications after deduplication. [Service acceptance tests](../acceptance.py)
+
+## Worker change
+
+The baseline RabbitMQ listener also built success and failure reports. Moving that decision into `ReportGenerator` made it possible to test an upstream error without starting RabbitMQ. The regression test checks the failed status, error message and original job ID. [Regression test](../src/test/java/edu/cs5800/researchpulse/ReportGeneratorTest.java)

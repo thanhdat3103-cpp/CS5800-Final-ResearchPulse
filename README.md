@@ -24,7 +24,7 @@ java -jar target/researchpulse-0.1.0.jar --spring.profiles.active=api
 java -jar target/researchpulse-0.1.0.jar --spring.profiles.active=worker
 ```
 
-Use the JAR under the enclosing download's `bin` directory to skip compilation. Set `PUBLICATION_MODE=live` in the worker terminal to use OpenAlex. Set `RABBIT_HOST`, `RABBIT_PORT`, `RABBIT_USER`, or `RABBIT_PASSWORD` to override the native connection settings. In IntelliJ, open pom.xml and create two launch configurations for the ResearchPulse main class with the two profile arguments above.
+Set `PUBLICATION_MODE=live` in the worker terminal to use OpenAlex. Set `RABBIT_HOST`, `RABBIT_PORT`, `RABBIT_USER`, or `RABBIT_PASSWORD` to override the native connection settings. In IntelliJ, open pom.xml and create two launch configurations for the ResearchPulse main class with the two profile arguments above.
 
 ## REST and ownership
 
@@ -85,6 +85,5 @@ All Java paths below start at `src/main/java/edu/cs5800/researchpulse/`.
 
 ## Project notes
 
-[Requirements, use cases and UML](docs/DESIGN.md)
-
-Codex generated the initial search API and worker and tests. The [development notes](docs/DEVELOPMENT.md) include the project prompts.
+- [Requirements, use cases and UML](docs/DESIGN.md)
+- [Implementation brief and refactoring notes](docs/DEVELOPMENT.md)
